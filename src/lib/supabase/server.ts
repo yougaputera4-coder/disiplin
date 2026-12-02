@@ -1,4 +1,4 @@
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type CookieOptions } from "@supabase/ssr"; // ← diubah
 import { cookies } from "next/headers";
 
 export async function createClient() {
@@ -9,7 +9,7 @@ export async function createClient() {
     {
       cookies: {
         getAll: () => cookieStore.getAll(),
-        setAll(list) {
+        setAll(list: { name: string; value: string; options: CookieOptions }[]) { // ← diubah
           try { list.forEach(({ name, value, options }) => cookieStore.set(name, value, options)); }
           catch { /* called from a Server Component; middleware refreshes the session */ }
         },
